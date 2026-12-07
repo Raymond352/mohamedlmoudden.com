@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Test failed · Mohamed Lmoudden</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1322">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a1322'/><path d='M17 33l10 10 20-22' fill='none' stroke='%23f2c97d' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#0a1322;color:#eef2f8;font-family:'JetBrains Mono',ui-monospace,monospace;
+    background-image:radial-gradient(700px 500px at 75% 10%,rgba(141,180,255,.10),transparent 60%),radial-gradient(600px 400px at 20% 90%,rgba(242,201,125,.08),transparent 60%)}
+  .box{width:100%;max-width:640px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(72px,18vw,140px);line-height:.9;letter-spacing:-.04em;
+    background:linear-gradient(95deg,#eef2f8,#c9d3e2 40%,#fbe3a8 70%,#f2c97d);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .term{margin:28px 0 30px;background:#0b1424;border:1px solid #1d2b44;border-radius:14px;padding:18px;font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
+  .x{color:#ef9f80} .d{color:#7d8ba5} .b{color:#8db4ff} .g{color:#f2c97d}
+  a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;color:#1a1207;
+    background:linear-gradient(135deg,#fbe3a8,#f2c97d 45%,#d99a4e)}
+  a:focus-visible{outline:2px solid #f2c97d;outline-offset:3px}
+</style>
+</head>
+<body>
+  <main class="box">
+    <h1>404</h1>
+    <div class="term">
+      <div><span class="x">✘</span> <span class="d">1 [chromium] ›</span> page should exist</div>
+      <div class="d">&nbsp;&nbsp;Error: expect(page).toHaveURL(<span class="g">'<span id="path">/this-page</span>'</span>)</div>
+      <div class="d">&nbsp;&nbsp;Received: <span class="x">404 Not Found</span></div>
+      <div style="margin-top:8px"><span class="b">hint:</span> this one isn't flaky. The page doesn't exist.</div>
+    </div>
+    <a href="/">← Back to the homepage</a>
+  </main>
+  <script>document.getElementById('path').textContent = location.pathname;</script>
+</body>
+</html>

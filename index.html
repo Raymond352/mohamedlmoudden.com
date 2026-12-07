@@ -2,17 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://mohamedlmoudden.com/">
+<meta name="author" content="Mohamed Lmoudden">
+<meta name="robots" content="index, follow">
 <title>Mohamed Lmoudden — Test Automation Engineer</title>
 <meta name="description" content="Mohamed Lmoudden — Test Automation Engineer with 5+ years automating retail banking and e-commerce applications across UI, REST API, and SQL layers. Certified in CYDEO's Agentic QA Framework Program.">
 <meta property="og:title" content="Mohamed Lmoudden — Test Automation Engineer">
 <meta property="og:description" content="Playwright · Selenium · REST API · SQL · CI/CD · Agentic QA. 5+ years automating banking and e-commerce applications.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamedlmoudden.com">
-<meta property="og:image" content="https://mohamedlmoudden.com/assets/mohamed.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mohamedlmoudden.com/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Lmoudden, Test Automation Engineer">
+<meta property="og:site_name" content="Mohamed Lmoudden">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mohamed Lmoudden — Test Automation Engineer">
+<meta name="twitter:image" content="https://mohamedlmoudden.com/assets/og-card.jpg">
 <meta name="theme-color" content="#0a1322">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a1322'/><path d='M17 33l10 10 20-22' fill='none' stroke='%23f2c97d' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="assets/mohamed-cutout.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -23,7 +35,7 @@
   :root{
     /* palette pulled from the portrait: navy suit, silver studio backdrop, white shirt, warm skin tones */
     --bg:#0a1322; --bg2:#0d1829; --panel:#101c30; --panel2:#132239; --line:#1d2b44; --line2:#2b3c5a;
-    --text:#eef2f8; --muted:#97a5bc; --dim:#63728c; --silver:#c9d3e2;
+    --text:#eef2f8; --muted:#97a5bc; --dim:#7d8ba5; --silver:#c9d3e2;
     --blue:#8db4ff; --pass:#f2c97d; --pass-dim:rgba(242,201,125,.12); --gold-grad:linear-gradient(135deg,#fbe3a8 0%,#f2c97d 45%,#d99a4e 100%);
     --warm:#ef9f80; --warm-dim:rgba(239,159,128,.12); --lav:#b9a8ff;
     --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -32,7 +44,11 @@
     --r:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  :focus-visible{outline:2px solid var(--pass);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--gold-grad);color:#1a1207;font-family:var(--mono);font-size:13px;font-weight:700;transition:top .2s}
+  .skip:focus{top:12px}
+  button{font:inherit;color:inherit}
   body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
@@ -48,10 +64,10 @@
     background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
     background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 70%)}
 
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-right)) 0 max(28px,env(safe-area-inset-left))}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,19,34,.74);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);backdrop-filter:blur(14px);background:rgba(10,19,34,.74);border-bottom:1px solid transparent;transition:border-color .3s}
   nav.scrolled{border-color:var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
   .logo{font-family:var(--mono);font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
@@ -60,6 +76,14 @@
   .links a{transition:color .2s}
   .links a:hover{color:var(--text)}
   .links a span{color:var(--dim)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;place-items:center;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--text);position:relative;transition:background .2s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:var(--text);transition:transform .25s}
+  .menu-btn span::before{top:-6px} .menu-btn span::after{top:6px}
+  nav.open .menu-btn span{background:transparent}
+  nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+  nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
   .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;font-weight:500;padding:10px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);transition:all .2s;white-space:nowrap}
   .btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
   .btn.primary{background:var(--gold-grad);color:#1a1207;border-color:transparent;font-weight:700}
@@ -270,39 +294,90 @@
   .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
   .rv.in{opacity:1;transform:none}
 
-  @media (max-width:1040px){
+  @media (min-width:1600px){
+    .wrap{max-width:1300px}
+    .hero{padding:110px 0 90px}
+    .portrait{max-width:560px}
+  }
+  @media (max-width:1080px){
     .links{gap:18px;font-size:12px}
     .links a span{display:none}
   }
+  /* tablets & phones: slide-down menu */
+  @media (max-width:960px){
+    .menu-btn{display:grid}
+    .links{position:fixed;left:0;right:0;top:calc(68px + env(safe-area-inset-top));flex-direction:column;gap:0;
+      padding:10px max(20px,env(safe-area-inset-left)) 22px;background:#0b1526;
+      border-bottom:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);font-size:17px;
+      opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+    nav.open .links{opacity:1;visibility:visible;transform:none}
+    .links a{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid var(--line);color:var(--text)}
+    .links a:last-child{border-bottom:0}
+    .links a span{display:inline;color:var(--pass);font-size:13px}
+    nav{background:rgba(10,19,34,.9)}
+  }
   @media (max-width:980px){
-    .hero{grid-template-columns:1fr;padding-top:50px;gap:56px}
-    .portrait{max-width:420px}
+    .hero{grid-template-columns:1fr;padding-top:44px;gap:48px}
+    .portrait{max-width:440px}
     .run,.about,.cert{grid-template-columns:1fr}
     .fixtures{grid-template-columns:1fr}
-    .contact{grid-template-columns:1fr}
-    .contact .me{display:none}
+    .contact{grid-template-columns:1fr;gap:26px}
+    .contact .me{order:-1;width:132px;height:132px}
   }
   @media (max-width:760px){
-    .links{display:none}
-    .wrap{padding:0 20px}
-    section{padding-top:84px}
-    .f1{left:-6px;top:16px} .f2{right:-6px;bottom:16px}
-    .suite-head{grid-template-columns:auto 1fr;padding:20px}
+    .wrap{padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+    section{padding-top:80px}
+    .sec-head{margin-bottom:30px;gap:16px}
+    .hero{padding-top:34px}
+    .role{font-size:14px}
+    .lede{font-size:16.5px}
+    .btn{min-height:44px}
+    .cta .btn{flex:1 1 auto;justify-content:center}
+    .meta{gap:10px 18px}
+    .f1{left:-4px;top:10px} .f2{right:-4px;bottom:12px}
+    .float{padding:8px 11px;font-size:11.5px}
+    .float .ic{width:26px;height:26px}
+    .card{padding:22px}
+    .about p.big{font-size:17px}
+    .layer{grid-template-columns:50px 1fr;padding:13px 14px;gap:12px}
+    .suite-head{grid-template-columns:auto 1fr;padding:20px;gap:16px}
+    .suite-head h3{font-size:19px}
     .suite-right{grid-column:1/-1;justify-content:space-between}
     .describe{padding:14px 20px 6px}
     .tests{padding:6px 8px 16px}
-    .tests li{grid-template-columns:22px 1fr}
+    .tests li{grid-template-columns:22px 1fr;gap:12px;padding:11px 10px}
+    .tests p{font-size:15px}
     .tests .ms{display:none}
     .stack-row{padding:0 20px 22px}
-    .edu{grid-template-columns:auto 1fr}
+    .edu{grid-template-columns:auto 1fr;gap:16px}
     .edu .yr{display:none}
-    .contact{padding:44px 24px}
-    .term{font-size:11.5px} .term .br{display:none}
-    .term-body{min-height:360px}
+    .contact{margin-top:90px;padding:40px 22px;border-radius:20px}
+    .contact code{font-size:12px}
+    .contact p{font-size:16.5px}
+    .term{font-size:11.5px} .term .br,.term .dur{display:none}
+    .term-body{min-height:330px;padding:16px 14px 18px}
     .stat{padding:20px} .stat .n{font-size:34px}
     .cert-img{transform:none}
-    .cert-meta{grid-template-columns:1fr 1fr}
-    .verified{right:8px}
+    .verified{right:8px;top:-12px}
+    .highlight{padding:20px}
+    .highlight h3{font-size:20px}
+    .modules li{padding:13px 16px}
+  }
+  @media (max-width:420px){
+    .nav-resume .lbl{display:none}
+    .nav-resume{padding:0;width:44px;justify-content:center}
+    .logo{font-size:14px}
+    h1{font-size:46px}
+    .stat .n{font-size:30px}
+    .cert-meta dd{font-size:15px}
+  }
+  @media (max-width:340px){
+    .logo span{display:none}
+  }
+  /* no hover-only effects on touch screens */
+  @media (hover:none){
+    .btn:hover,.chip:hover,.layer:hover{transform:none}
+    .cert-img{transform:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -319,20 +394,24 @@
 <body>
 <div class="bg"></div>
 
-<nav id="nav">
+<a class="skip" href="#about">Skip to content</a>
+<nav id="nav" aria-label="Main">
   <div class="wrap nav-in">
-    <a href="#top" class="logo"><img src="assets/avatar.webp" alt="" width="34" height="34">mohamed.lmoudden</a>
-    <div class="links">
+    <a href="#top" class="logo" aria-label="Mohamed Lmoudden, back to top"><img src="assets/avatar.webp" alt="" width="34" height="34"><span>mohamed.lmoudden</span></a>
+    <div class="links" id="menu">
       <a href="#about"><span>01.</span> about</a>
       <a href="#experience"><span>02.</span> experience</a>
       <a href="#skills"><span>03.</span> skills</a>
       <a href="#certification"><span>04.</span> certification</a>
       <a href="#contact"><span>05.</span> contact</a>
     </div>
-    <a class="btn" href="Mohamed_Lmoudden_Resume.pdf" download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-      resume.pdf
-    </a>
+    <div class="nav-right">
+      <a class="btn nav-resume" href="Mohamed_Lmoudden_Resume.pdf" download aria-label="Download resume (PDF)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        <span class="lbl">resume.pdf</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
   </div>
 </nav>
 
@@ -418,7 +497,7 @@
         <div class="kicker"><span>02 //</span> experience</div>
         <h2>Test suites I've shipped.</h2>
       </div>
-      <p class="sec-note">Each role is a suite and each achievement a passing test. Click a suite to collapse or expand it.</p>
+      <p class="sec-note">Each role is a suite and each achievement a passing test. Tap or click a suite to collapse or expand it.</p>
     </div>
 
     <div class="suite open rv">
@@ -601,7 +680,7 @@
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const t = (n, br, txt, d) => [`  <span class="c-pass">✓</span> <span class="c-dim">${n} <span class="br">[${br}]${' '.repeat(9 - br.length)}</span>›</span> <span class="c-txt">${txt}</span> <span class="c-dim">(${d})</span>`, 240];
+  const t = (n, br, txt, d) => [`  <span class="c-pass">✓</span> <span class="c-dim">${n} <span class="br">[${br}]${' '.repeat(9 - br.length)}</span>›</span> <span class="c-txt">${txt}</span><span class="c-dim dur"> (${d})</span>`, 240];
 
   const lines = [
     ['<span class="c-prompt">➜</span> <span class="c-blue">~/mohamed</span> <span class="c-txt">npx playwright test resume.spec.ts</span>', 600],
@@ -684,6 +763,17 @@
   }
 
   const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menuBtn');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 960) setMenu(false); }, {passive:true});
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
 
   document.getElementById('yr').textContent = new Date().getFullYear();
