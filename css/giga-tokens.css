@@ -1,0 +1,133 @@
+/* Base design variables. Leave this file alone: Mohamed's colors and fonts are set in skin.css. */
+
+:root,
+[data-theme="dark"] {
+
+  --giga-canvas:        #070b0a;
+  --giga-canvas-2:      #0b100f;
+
+  --giga-fg:            #f0f0f0;
+  --giga-fg-90:         rgba(240,240,240,.90);
+  --giga-fg-80:         rgba(240,240,240,.80);
+  --giga-fg-70:         rgba(240,240,240,.70);
+  --giga-fg-60:         rgba(240,240,240,.60);
+  --giga-fg-50:         rgba(240,240,240,.50);
+  --giga-fg-40:         rgba(240,240,240,.40);
+  --giga-fg-30:         rgba(240,240,240,.30);
+
+  --giga-line:          rgba(255,255,255,.10);
+  --giga-line-strong:   rgba(255,255,255,.20);
+  --giga-line-quiet:    rgba(255,255,255,.08);
+  --giga-surface:       rgba(255,255,255,.03);
+  --giga-surface-2:     rgba(255,255,255,.06);
+  --giga-surface-hover: rgba(255,255,255,.02);
+  --giga-ring:          0 0 0 1px rgba(255,255,255,.15);
+  --giga-shadow-card:   0 12px 32px -16px rgba(0,0,0,.7), 0 12px 60px 0 rgba(0,0,0,.7);
+  --giga-shadow-pop:    0 10px 20px rgba(0,0,0,.35);
+
+  --giga-accent:          #fe2c02;
+  --giga-accent-2:        #ad9dff;
+  --giga-accent-contrast: #0b0b0e;
+  --pulse-accent:         color-mix(in srgb, var(--giga-accent) 50%, transparent);
+
+  --giga-lime:          rgb(189,238,99);
+  --pulse-lime:         rgba(189,238,99,.5);
+
+  --giga-r-pill:        999px;
+  --giga-r-card:        12px;
+  --giga-r-card-lg:     16px;
+  --giga-r-media:       20px;
+  --giga-r-menu:        6px;
+  --giga-r-img:         8px;
+
+  --giga-font-display: var(--font-brand-display, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif);
+  --giga-font-body:    var(--font-inter, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif);
+  --giga-font-mono:    var(--font-mono, ui-monospace, "SF Mono", "SFMono-Regular", Menlo, "Cascadia Mono", monospace);
+
+  --giga-text-hero:    clamp(2.25rem, 6vw, 4.5rem);
+  --giga-text-h2:      clamp(2rem, 4.3vw, 2.75rem);
+  --giga-text-cta:     clamp(2.25rem, 4.6vw, 3rem);
+  --giga-text-lede:    clamp(1rem, 1.6vw, 1.1875rem);
+  --giga-text-body:    .875rem;
+  --giga-text-eyebrow: .75rem;
+  --giga-text-2xs:     .625rem;
+
+  --giga-weight-display: 300;
+  --giga-weight-body:    400;
+  --giga-weight-med:     500;
+
+  --giga-tracking-display: -.02em;
+  --giga-tracking-eyebrow: .1px;
+  --giga-leading-display:  1.15;
+  --giga-leading-body:     1.6;
+
+  --giga-container:    1280px;
+  --giga-gutter:       clamp(20px, 5vw, 44px);
+  --giga-section-y:    clamp(72px, 10vw, 128px);
+  --giga-bp:           810px;
+
+  --giga-ease:      cubic-bezier(.16, 1, .3, 1);
+  --giga-ease-out:  cubic-bezier(0, 0, .2, 1);
+  --giga-dur-fast:  150ms;
+  --giga-dur:       200ms;
+  --giga-dur-slow:  300ms;
+  --giga-reveal-y:  14px;
+
+  --giga-grain-opacity: .025;
+
+  --giga-ico-violet:#AD9DFF;  --giga-ico-yellow:#FDFF6E;  --giga-ico-mint:#6EFF9C;
+  --giga-ico-blue:#84B9F5;    --giga-ico-teal:#57C5C5;    --giga-ico-sky:#9DDDFF;
+  --giga-ico-cyan:#7CCAFF;    --giga-ico-green:#27C11C;   --giga-ico-pink:#FF9AEA;
+  --giga-ico-pale:#DAE3F6;    --giga-ico-peach:#F49565;
+}
+
+[data-theme="light"] {
+  --giga-canvas:        #ffffff;
+  --giga-canvas-2:      #f5f5f4;
+  --giga-fg:            #0b0b0e;
+  --giga-fg-90:         rgba(11,11,14,.90);
+  --giga-fg-80:         rgba(11,11,14,.80);
+  --giga-fg-70:         rgba(11,11,14,.70);
+  --giga-fg-60:         rgba(11,11,14,.60);
+  --giga-fg-50:         rgba(11,11,14,.50);
+  --giga-fg-40:         rgba(11,11,14,.40);
+  --giga-fg-30:         rgba(11,11,14,.30);
+  --giga-line:          rgba(0,0,0,.10);
+  --giga-line-strong:   rgba(0,0,0,.14);
+  --giga-line-quiet:    rgba(0,0,0,.07);
+  --giga-surface:       rgba(0,0,0,.02);
+  --giga-surface-2:     rgba(0,0,0,.04);
+  --giga-ring:          0 0 0 1px rgba(0,0,0,.06);
+  --giga-shadow-card:   0 10px 30px -12px rgba(0,0,0,.18);
+  --giga-shadow-pop:    0 10px 20px rgba(0,0,0,.10);
+  --giga-accent-contrast:#ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --giga-dur-fast:0ms; --giga-dur:0ms; --giga-dur-slow:0ms; --giga-reveal-y:0px; }
+}
+
+:root,
+[data-theme="dark"] {
+
+  --giga-wash-silver:   rgba(209,209,209,.10);
+
+  --giga-showcase-h:     600px;
+  --giga-showcase-h-810: 550px;
+
+  --giga-rail-thickness: 8px;
+  --giga-rail-dur:       1800ms;
+  --giga-rail-pink-1:    #f899f2;
+  --giga-rail-pink-2:    #ff9af1;
+  --giga-rail-peach:     #ff9c5e;
+
+  --giga-dur-step:       700ms;
+
+  --giga-tip-bg:         rgba(23,23,23,.80);
+
+  --giga-text-module:    1.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --giga-rail-dur:0ms; --giga-dur-step:0ms; }
+}

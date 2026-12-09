@@ -1,0 +1,64 @@
+/* Mohamed's colors, fonts and sizes for version A. The other stylesheets read these variables. */
+:root,
+[data-theme="dark"] {
+  /* accent = his gold (live favicon / buttons) */
+  --giga-accent:          #f2c97d;
+  --giga-accent-2:        #c9a25e;
+  --giga-accent-contrast: #0b0b0e;
+  --pulse-accent:         color-mix(in srgb, var(--giga-accent) 55%, transparent);
+
+  /* canvas = near-black with his navy in it (live canvas #0a1322, darkened) */
+  --giga-canvas:          #070a10;
+  --giga-canvas-2:        #0b0f17;
+
+  /* his fonts, held to the system weights (display 300, body 400/500, no bold) */
+  --font-brand-display:   'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-inter:           'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:            'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- site extension tokens (layout + scale used by site.css) ---------- */
+  --giga-space-1:  4px;
+  --giga-space-2:  8px;
+  --giga-space-3:  12px;
+  --giga-space-4:  16px;
+  --giga-space-5:  20px;
+  --giga-space-6:  24px;
+  --giga-space-7:  32px;
+  --giga-space-8:  40px;
+  --giga-space-9:  56px;
+  --giga-space-10: 72px;
+  --giga-space-11: 96px;
+
+  --giga-nav-h:          54px;
+  --giga-hero-top:       clamp(112px, 14vw, 176px);
+  --giga-hero-copy-w:    660px;
+  --giga-portrait-w:     420px;
+  --giga-role-col:       300px;
+  --giga-measure:        76ch;
+  --giga-stack-col:      190px;
+  --giga-dot-size:       7px;
+  --giga-mono-mark:      30px;
+
+  --giga-text-name:      clamp(3rem, 7.4vw, 6rem);
+  --giga-text-glance:    clamp(1.25rem, 2vw, 1.625rem);
+  --giga-text-org:       clamp(1.5rem, 2.6vw, 2rem);
+  --giga-text-quote:     clamp(1.75rem, 3.8vw, 3rem);
+  --giga-text-role:      1rem;
+  --giga-text-mark:      clamp(60px, 18.5vw, 340px);   /* "Lmoudden" is 4.9em wide: 18.5vw spans ~91% */
+  --giga-leading-tight:  1.02;
+
+  --giga-quote-w:        28ch;
+  --giga-tracking-name:  -.035em;
+  --giga-leading-list:   1.9;
+  --giga-nav-inset:      max(var(--giga-space-2), calc(var(--giga-gutter) - var(--giga-space-5)));
+
+  --giga-photo-filter:   saturate(.92) contrast(1.03) brightness(.96);
+  --giga-outline:        2px solid var(--giga-accent);
+}
+
+/* light flip: warm paper instead of pure white, so the gold sits well */
+[data-theme="light"] {
+  --giga-canvas:   #f4f1ea;
+  --giga-canvas-2: #ebe7dd;
+  --giga-outline:  2px solid var(--giga-fg);
+}
